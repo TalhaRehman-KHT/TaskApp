@@ -7,6 +7,7 @@ import About from './Components/Pages/About.jsx';
 import Task from './Components/Pages/Task.jsx';
 import Login from './Components/Login/Login.jsx';
 import RegisterUser from './Components/Login/RegisterUser.jsx';
+import Logout from './Components/Login/Logout.jsx';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<RegisterUser />} />
+          <Route path="/logout" element={<Logout />} />
 
 
           {/* In future i want to create Task Rout as authenticated rout user will logged on  than  visi there own task only  */}

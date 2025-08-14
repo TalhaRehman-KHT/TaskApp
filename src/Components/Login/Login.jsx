@@ -1,15 +1,44 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { supabase } from "../../supabaseClient.js";
+import toast from "react-hot-toast";
 
 export default function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false);
 
-    const handleLogin = (e) => {
+    const navigate = useNavigate();
+
+    const handleLogin = async (e) => {
         e.preventDefault();
-        // Add login logic here
-        console.log("Email/Username:", email);
-        console.log("Password:", password);
+        setLoading(true);
+        const loadingToast = toast.loading("Logging in...");
+
+        try {
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email,
+                password,
+            });
+
+            toast.dismiss(loadingToast);
+
+            if (error) throw error;
+
+            // Save session in localStorage (optional, Supabase also handles internally)
+            if (data.session) {
+                localStorage.setItem("userSession", JSON.stringify(data.session));
+            }
+
+            toast.success("Login successful!");
+            navigate("/Task");
+
+        } catch (err) {
+            toast.dismiss();
+            toast.error(err.message || "Login failed");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -20,16 +49,16 @@ export default function Login() {
                 </h2>
 
                 <form onSubmit={handleLogin} className="space-y-4">
-                    {/* Email/Username */}
+                    {/* Email */}
                     <div>
                         <label className="block text-sm font-medium mb-1 text-gray-700">
-                            Email or Username
+                            Email
                         </label>
                         <input
-                            type="text"
+                            type="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            placeholder="Enter email or username"
+                            placeholder="Enter your email"
                             className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                             required
                         />
@@ -53,9 +82,10 @@ export default function Login() {
                     {/* Login Button */}
                     <button
                         type="submit"
-                        className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 rounded-lg transition"
+                        disabled={loading}
+                        className={`w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 rounded-lg transition ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
                     >
-                        Log In
+                        {loading ? "Logging in..." : "Log In"}
                     </button>
                 </form>
 
