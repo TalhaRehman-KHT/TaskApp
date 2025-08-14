@@ -15,6 +15,8 @@ export default function Logout() {
                 // Remove local session
                 localStorage.removeItem("userSession");
 
+                // also delete session 
+
                 toast.success("Logged out successfully!");
                 navigate("/login");
             } catch (err) {

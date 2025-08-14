@@ -120,7 +120,7 @@ export default function Layout() {
                                 <span>{user.user_metadata?.full_name || user.email}</span>
                             </div>
                         ) : (
-                            <span>Not logged in</span>
+                            <span></span>
                         )}
                     </div>
                 </header>
